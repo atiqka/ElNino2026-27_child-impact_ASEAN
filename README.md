@@ -12,7 +12,7 @@ Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-imp
 
 ## Overview
 
-This repository is developed by Atiq Kainan Ahmed using an R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out in 2027. 
+This repository is developed by Atiq Kainan Ahmed using an R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out. 
 
 
 ## Methodology
