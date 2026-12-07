@@ -17,14 +17,17 @@ This repository is developed by Atiq Kainan Ahmed using an R workflow that maps 
 
 ## Methodology
 
-This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid. The evaluation period is May–November 2026 (extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days, from ERA5-Land), measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of under-18 population (WorldPop), and vulnerability is the national UNICEF Children's Climate Risk Index (CCRR) 2026 score. The three layers are scaled 0–1 and combined as a weighted sum (hazard 60%, exposure 20%, vulnerability 20%). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical. 
+This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid. The evaluation period is May–November 2026 (extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days, from ERA5-Land), measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of under-18 population (WorldPop), and child vulnerability score taken from UNICEF Children's Climate Risk Index (CCRR) 2026. The three layers are scaled 0–1 and combined as a weighted sum (hazard 60%, exposure 20%, vulnerability 20%). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical. 
 
 1. **Hazard** (from ERA5-Land monthly means): how far the evaluation months are from normal, season by season.
    - *Drought*: precipitation z-score against the baseline (a simple SPI proxy), limited to ±3. Scaled 0–1 (z-score 0 to −2).
    - *Heat* (from ERA5-Land daily statistics): the increase of the mean **daily maximum temperature** (0 to +2.0 °C) and of the share of **hot-humid days**, days with a heat index of 41 °C or more (0 to +25 percentage points), averaged 50/50. The heat index uses the daily maximum temperature and humidity from the dewpoint. If the daily data are not fully downloaded yet, the monthly mean 2 m temperature (0 to +1.5 °C) is used instead, and the log says which one was used.
    - Drought and heat are averaged 50/50.
+
 2. **Exposure**: under-18 population density from WorldPop (log scale, 2nd–98th percentile bounds).
+
 3. **Vulnerability**: UNICEF CCRR 2026 child vulnerability score (national), scaled with the fixed 0–10 index range.
+
 4. **Score** = 1 + 4 × (0.60 × Hazard + 0.20 × Exposure + 0.20 × Vulnerability), classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
 **Baseline:** 1991–2020 (following WMO standard normal), using the same months as the evaluation period in every baseline year. 
@@ -54,12 +57,8 @@ Output Map-1 can be found here https://github.com/atiqka/ElNino2026-27_child-imp
 Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_Rev12c.png
 
 
-## Checks
 
-- **Trend-adjusted heat:** the heat anomaly is repeated against each cell's warming trend (1991–2025), to see how much of the signal is long-term warming rather than this event.
-- **Past El Niño years:** the same score for the average of 1997, 2015 and 2023 (Panel B).
-
-## Packages used
+## Packages
 
 `terra`, `sf`, `ggplot2`, `readxl`, `rnaturalearth`, `rnaturalearthdata`, `ecmwfr`.
 
