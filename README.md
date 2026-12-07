@@ -10,10 +10,9 @@
 **Output Map-2:** Map 2 is a three-panel figure showing the overall score (Panel A), a comparison with past El Niño years (1997/98, 2015/16, 2023/24) in Panel B; and the season of highest hazard in Panel C. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_Rev12c.png
 
 
-
 ## Overview
 
-This repository is developed by Atiq Kainan Ahmed using an R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out. 
+This repository is developed by Atiq Kainan Ahmed using an R programming workflow analysis that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out. 
 
 
 ## Methodology
@@ -57,9 +56,7 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | File | Content |
 |---|---|
 | `Map1_Impact_Headline_<period>_Rev12.png` | Headline map of the score (pale yellow = lowest, orange = moderate, dark red = critical) |
-| `Map2_Overall_PastEvents_PeakSeason_<period>_Rev12.png` | Panel A: the headline map again. 
-Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. 
-Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
+| `Map2_Overall_PastEvents_PeakSeason_<period>_Rev12.png` | Panel A: the headline map again. Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
 
 
 
@@ -77,6 +74,7 @@ Panel C: the season with the highest hazard in each cell. Each panel has a short
 
 ## Settings and meanings
 
+
 | Setting | Meaning |
 |---|---|
 | `eval_period` | First and last month evaluated |
@@ -90,14 +88,15 @@ Panel C: the season with the highest hazard in each cell. Each panel has a short
 | `class_breaks` | Score class limits |
 
 
-## Limitations
+## Challenges and limitations
 
-- The CCRR score is national, so it shifts every cell of a country by the same amount and creates steps at borders. It therefore carries only 20% of the weight.
-- The daily-statistics request format could not be tested from here; if the CDS rejects it, the log shows the message and the run continues with the monthly temperature. Precipitation is not available as daily statistics in ERA5-Land, so drought stays on monthly data.
+- When the daily statistics are not available, the model run continues with the available monthly temperature.
 - Heat bounds (+2.0 °C, +25 points) are starting values; check the heat medians in the log and adjust.
+- Precipitation is not available as daily statistics in ERA5-Land, so drought stays on monthly data.
 - Precipitation z-scores are a drought proxy, not a full SPI. A season with very low baseline rainfall (below 2 mm/day) is given no drought signal.
 - ERA5-Land monthly means are about 9 km; small islands and coasts are filled from nearby land cells.
-- The score is relative (classes are fixed breaks), not a forecast of impact. Check the class counts in the run log after each run.
+- The score is relative (classes are fixed breaks), not a forecast of impact. 
+- The vulnerability scores taken from UNICEF CCRR 2026 are national, so they may shift cells of a country by the same amount. But to manage this limitation, 20% weight was given, so it can move a score by at most 0.8 points, about one class. It is scaled with the fixed 0–10 index bounds so that small differences between countries are not exaggerated, and the pattern within each country comes mainly from hazard and exposure, which vary cell by cell.
 - The most recent months in ERA5-Land are preliminary and can change slightly.
 
 
