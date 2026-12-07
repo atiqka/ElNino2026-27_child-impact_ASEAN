@@ -60,9 +60,9 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 
 **Outputs:** The following two figures are produced. 
 
-- * **Output Map-1:** This is the headline map of the potential child impact score. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_Rev12c.png *
+- **Output Map-1:** This is the headline map of the potential child impact score. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_Rev12c.png
 
-- * **Output Map-2:** Map 2 is a three-panel figure showing the overall score (Panel A), a comparison with past El Niño years (1997/98, 2015/16, 2023/24) in Panel B; and the season of highest hazard in Panel C. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_Rev12c.png *
+- **Output Map-2:** Map 2 is a three-panel figure showing the overall score (Panel A), a comparison with past El Niño years (1997/98, 2015/16, 2023/24) in Panel B; and the season of highest hazard in Panel C. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_Rev12c.png 
 
 
 
