@@ -70,7 +70,7 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 `rnaturalearth`
 `rnaturalearthdata`
 `ecmwfr`
-'tidyverse'
+`tidyverse`
 
 
 ## Settings and meanings
