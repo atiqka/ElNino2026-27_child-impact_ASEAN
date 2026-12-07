@@ -77,13 +77,13 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 **R Packages used:**
 
 - *`terra`*
-`sf` 
-`ggplot2`
-`readxl`
-`rnaturalearth`
-`rnaturalearthdata`
-`ecmwfr`
-`tidyverse`
+- *`sf`* 
+- *`ggplot2`*
+- *`readxl`*
+- *`rnaturalearth`*
+- *`rnaturalearthdata`*
+- *`ecmwfr`*
+- *`tidyverse`*
 
 
 **Data Sources:**
