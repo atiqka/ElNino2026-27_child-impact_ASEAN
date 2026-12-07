@@ -12,7 +12,8 @@ Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-imp
 
 ## Overview
 
-This repository is developed by Atiq Kainan Ahmed using an R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out in 2027.
+This repository is developed by Atiq Kainan Ahmed using an R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out in 2027. 
+
 
 ## What this exercise does
 
@@ -24,20 +25,29 @@ This repository is developed by Atiq Kainan Ahmed using an R workflow that maps 
 3. **Vulnerability**: UNICEF CCRR 2026 child vulnerability score (national), scaled with the fixed 0–10 index range.
 4. **Score** = 1 + 4 × (0.60 × Hazard + 0.20 × Exposure + 0.20 × Vulnerability), classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
-**Baseline:** 1991–2020 (WMO standard normal), using the same months as the evaluation period in every baseline year.
+**Baseline:** 1991–2020 (following WMO standard normal), using the same months as the evaluation period in every baseline year. 
 
-**Seasons** (ASMC): Inter-monsoon I (Apr–May), Southwest monsoon (Jun–Sep), Inter-monsoon II (Oct–Nov), Northeast monsoon (Dec–Mar, crossing the year boundary). Only the months evaluated so far are used, and seasons are weighted by their number of months.
+**Seasons** Seasons are structured and calculated as per the standards of the ASEAN Specialized Meteorological Center (ASMC). The following is the 4 (four) seasonal composition and corresponding months: 
 
-## Outputs (in `outputs/`)
+ - *Inter-monsoon I (Apr–May)*
+ - *Southwest monsoon (Jun–Sep)* 
+ - *Inter-monsoon II (Oct–Nov)*
+ - *Northeast monsoon (Dec–Mar, crossing the year boundary)*. 
+
+Only the months evaluated so far are used, and seasons are weighted by their number of months.
+
+
+## Outputs 
 
 | File | Content |
 |---|---|
 | `Map1_Impact_Headline_<period>_Rev12.png` | Headline map of the score (pale yellow = lowest, orange = moderate, dark red = critical) |
 | `Map2_Overall_PastEvents_PeakSeason_<period>_Rev12.png` | Panel A: the headline map again. Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
-| `ElNino_Child_Impact_SEA_<period>_Rev12.tif` | Raster stack: score, class, hazard, drought, heat, exposure, vulnerability, past-events score and difference |
-| `country_summary_<period>_Rev12.csv` | Children, mean score and children in High/Critical cells per country |
-| `validation_checks_<period>_Rev12.csv` | Country scores for the two checks below |
-| `run_log_<period>_Rev12.txt` | What was read, downloaded and calculated |
+
+Output Map-1 can be found here https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_Rev12c.png
+
+Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_Rev12c.png
+
 
 ## Checks
 
@@ -73,6 +83,7 @@ If a country has no CCRR score in the sheet, the median of the other countries i
 - ERA5-Land monthly means are about 9 km; small islands and coasts are filled from nearby land cells.
 - The score is relative (classes are fixed breaks), not a forecast of impact. Check the class counts in the run log after each run.
 - The most recent months in ERA5-Land are preliminary and can change slightly.
+
 
 ## Data Sources
 
