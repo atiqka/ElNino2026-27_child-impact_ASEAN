@@ -59,19 +59,6 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | `Map2_Overall_PastEvents_PeakSeason_<period>_Rev12.png` | Panel A: the headline map again. Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
 
 
-
-## R Packages used
-
-`terra`
-`sf` 
-`ggplot2`
-`readxl`
-`rnaturalearth`
-`rnaturalearthdata`
-`ecmwfr`
-`tidyverse`
-
-
 ## Settings and meanings
 
 
@@ -86,6 +73,18 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | `hazard_agg` | `mean` of drought and heat (default) or `max` (the worse of the two) |
 | `vuln_ref` | Bounds for the CCRR score (default 0–10) |
 | `class_breaks` | Score class limits |
+
+
+## R Packages used
+
+`terra`
+`sf` 
+`ggplot2`
+`readxl`
+`rnaturalearth`
+`rnaturalearthdata`
+`ecmwfr`
+`tidyverse`
 
 
 ## Challenges and limitations
