@@ -32,7 +32,7 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 
 **Baseline:** 1991–2020 (following WMO standard normal), using the same months as the evaluation period in every baseline year. 
 
-**Seasons** Seasons are structured and calculated as per the standards of the ASEAN Specialized Meteorological Center (ASMC). The following is the 4 (four) seasonal composition and corresponding months: 
+**Seasons:** Seasons are structured and calculated by combining months as per the standards of the ASEAN Specialized Meteorological Center (ASMC). The following is the 4 (four) seasonal composition and corresponding months: 
 
  - *Inter-monsoon I (Apr–May)*
  - *Southwest monsoon (Jun–Sep)* 
