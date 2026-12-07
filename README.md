@@ -1,6 +1,11 @@
-# El Niño 2026/2027 Potential Impact Evaluation Maps on Children in the ASEAN Countries
+# El Niño 2026/2027 Potential Impact Evaluation Maps on Children in the ASEAN Countries: An Ongoing Exercise until the phasing out of the event in mid-2027
 
-**Author:** Atiq Kainan Ahmed · Email: atiqka@yahoo.com · **Run name:** Rev12c
+**Author:** Atiq Kainan Ahmed · Email: atiqka@yahoo.com · 
+**Run version:** Rev12c
+
+
+## Output Map-1 can be found here
+## Output Map-2 can be found here 
 
 An R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated as the event develops, until El Niño phases out in 2027.
 
