@@ -15,7 +15,9 @@ Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-imp
 This repository is developed by Atiq Kainan Ahmed using an R workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out in 2027. 
 
 
-## What this exercise does
+## Methodology
+
+This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid. The evaluation period is May–November 2026 (extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days, from ERA5-Land), measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of under-18 population (WorldPop), and vulnerability is the national UNICEF Children's Climate Risk Index (CCRR) 2026 score. The three layers are scaled 0–1 and combined as a weighted sum (hazard 60%, exposure 20%, vulnerability 20%). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical. 
 
 1. **Hazard** (from ERA5-Land monthly means): how far the evaluation months are from normal, season by season.
    - *Drought*: precipitation z-score against the baseline (a simple SPI proxy), limited to ±3. Scaled 0–1 (z-score 0 to −2).
@@ -39,6 +41,9 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 
 ## Outputs 
 
+Two figures are produced: Map 1, the headline map of the potential child impact score, and Map 2, a three-panel figure showing the overall score, a comparison with past El Niño years (1997, 2015, 2023), and the season of highest hazard. The analysis is updated as the event develops, until El Niño phases out in 2027.
+
+
 | File | Content |
 |---|---|
 | `Map1_Impact_Headline_<period>_Rev12.png` | Headline map of the score (pale yellow = lowest, orange = moderate, dark red = critical) |
@@ -58,7 +63,7 @@ Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-imp
 
 `terra`, `sf`, `ggplot2`, `readxl`, `rnaturalearth`, `rnaturalearthdata`, `ecmwfr`.
 
-## Settings you may want to change (section 0)
+## Settings and meanings
 
 | Setting | Meaning |
 |---|---|
