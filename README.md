@@ -74,9 +74,9 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | `Map2_Overall_PastEvents_PeakSeason_<period>_Rev12.png` | Panel A: the headline map again. Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
 
 
-## R Packages used
+**R Packages used:**
 
-`terra`
+- *`terra`*
 `sf` 
 `ggplot2`
 `readxl`
@@ -84,6 +84,16 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 `rnaturalearthdata`
 `ecmwfr`
 `tidyverse`
+
+
+**Data Sources:**
+
+- *Copernicus ERA5-Land monthly means (2 m temperature, total precipitation)*
+- *Copernicus ERA5-Land post-processed daily statistics (daily maximum 2 m temperature and daily mean 2 m dewpoint temperature, used for heat)*
+- *WorldPop under-18 population (2026, 1 km)*
+- *UNICEF Children's Climate Risk Index (CCRR) 2026 (child vulnerability score, national level)*
+- *Natural Earth boundaries*
+
 
 
 ## Challenges and limitations
@@ -96,15 +106,6 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 - The score is relative (classes are fixed breaks), not a forecast of impact. 
 - The vulnerability scores taken from UNICEF CCRR 2026 are national, so they may shift cells of a country by the same amount. But to manage this limitation, 20% weight was given, so it can move a score by at most 0.8 points, about one class. It is scaled with the fixed 0–10 index bounds so that small differences between countries are not exaggerated, and the pattern within each country comes mainly from hazard and exposure, which vary cell by cell.
 - The most recent months in ERA5-Land are preliminary and can change slightly.
-
-
-## Data Sources
-
-- *Copernicus ERA5-Land monthly means (2 m temperature, total precipitation)*
-- *Copernicus ERA5-Land post-processed daily statistics (daily maximum 2 m temperature and daily mean 2 m dewpoint temperature, used for heat)*
-- *WorldPop under-18 population (2026, 1 km)*
-- *UNICEF Children's Climate Risk Index (CCRR) 2026 (child vulnerability score, national level)*
-- *Natural Earth boundaries*
 
 
 ## License
