@@ -1,4 +1,4 @@
-# El Niño 2026/2027 Potential Impact Evaluation Maps on Children in the 11 ASEAN Countries: An Ongoing Exercise until the phasing out of the event in mid-2027
+# El Niño 2026/2027 Potential Impact Evaluation Maps on Children in the 11 ASEAN Countries: An Ongoing Exercise until the phasing out of the El Niño
 
 **Author:** Atiq Kainan Ahmed · Email: atiqka@yahoo.com · 
 **Run version:** Rev12c
