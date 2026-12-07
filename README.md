@@ -27,9 +27,9 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 
    - Drought and heat are averaged 50/50.
 
-**Exposure**: under-18 population density from WorldPop (log scale, 2nd–98th percentile bounds).
+**Exposure**: Exposure was calculated as the density of the under-18 population (from WorldPop data, children per km²), log-transformed and scaled to 0–1 between the 2nd and 98th percentiles of populated cells. This was done because child density is highly skewed between rural and urban areas, and a few extremely dense urban cells would otherwise compress the differences elsewhere.
 
-**Vulnerability**: UNICEF CCRR 2026 child vulnerability score (national), scaled with the fixed 0–10 index range.
+**Vulnerability**: Vulnerability was represented by the UNICEF Children's Climate Risk Index (CCRR) 2026 child vulnerability score/ This is the latest and consistent measure for all study countries. However, because the data is available only at the national level, it shifts every cell within a country by the same amount. To address this, it was given a lower weight (20%) and scaled to 0–1 using the fixed 0–10 index range, so small differences between countries are not exaggerated.
 
 **Score:** The total score is calculated using a multi-criteria evaluation where "Score" = 1 + 4 × (0.60 × Hazard + 0.20 × Exposure + 0.20 × Vulnerability). And classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
@@ -45,7 +45,6 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 Only the months evaluated so far are used, and seasons are weighted by their number of months.
 
 
-
 **Parameter settings and meanings:**
 
 | Setting | Meaning |
@@ -59,7 +58,6 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | `hazard_agg` | `mean` of drought and heat (default) or `max` (the worse of the two) |
 | `vuln_ref` | Bounds for the CCRR score (default 0–10) |
 | `class_breaks` | Score class limits |
-
 
 
 **Outputs:** The following two figures are produced. 
@@ -102,10 +100,11 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 
 ## Data Sources
 
-- Copernicus ERA5-Land monthly means (2m temperature, total precipitation)
-- WorldPop under-18 population (2026, 1 km) 
-- UNICEF Children's Climate Risk Index (CCRR) 2026 
-- Natural Earth boundaries.
+- *Copernicus ERA5-Land monthly means (2 m temperature, total precipitation)*
+- *Copernicus ERA5-Land post-processed daily statistics (daily maximum 2 m temperature and daily mean 2 m dewpoint temperature, used for heat)*
+- *WorldPop under-18 population (2026, 1 km)*
+- *UNICEF Children's Climate Risk Index (CCRR) 2026 (child vulnerability score, national level)*
+- *Natural Earth boundaries*
 
 
 ## License
