@@ -20,15 +20,18 @@ This repository is developed by Atiq Kainan Ahmed using an R workflow that maps 
 This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid. The evaluation period is May–November 2026 (extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days, from ERA5-Land), measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of under-18 population (WorldPop), and child vulnerability score taken from UNICEF Children's Climate Risk Index (CCRR) 2026. The three layers are scaled 0–1 and combined as a weighted sum (hazard 60%, exposure 20%, vulnerability 20%). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical. 
 
 1. **Hazard** (from ERA5-Land monthly means): how far the evaluation months are from normal, season by season.
+
    - *Drought*: precipitation z-score against the baseline (a simple SPI proxy), limited to ±3. Scaled 0–1 (z-score 0 to −2).
+
    - *Heat* (from ERA5-Land daily statistics): the increase of the mean **daily maximum temperature** (0 to +2.0 °C) and of the share of **hot-humid days**, days with a heat index of 41 °C or more (0 to +25 percentage points), averaged 50/50. The heat index uses the daily maximum temperature and humidity from the dewpoint. If the daily data are not fully downloaded yet, the monthly mean 2 m temperature (0 to +1.5 °C) is used instead, and the log says which one was used.
+
    - Drought and heat are averaged 50/50.
 
-2. **Exposure**: under-18 population density from WorldPop (log scale, 2nd–98th percentile bounds).
+3. **Exposure**: under-18 population density from WorldPop (log scale, 2nd–98th percentile bounds).
 
-3. **Vulnerability**: UNICEF CCRR 2026 child vulnerability score (national), scaled with the fixed 0–10 index range.
+4. **Vulnerability**: UNICEF CCRR 2026 child vulnerability score (national), scaled with the fixed 0–10 index range.
 
-4. **Score** = 1 + 4 × (0.60 × Hazard + 0.20 × Exposure + 0.20 × Vulnerability), classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
+5. **Score** = 1 + 4 × (0.60 × Hazard + 0.20 × Exposure + 0.20 × Vulnerability), classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
 **Baseline:** 1991–2020 (following WMO standard normal), using the same months as the evaluation period in every baseline year. 
 
@@ -58,25 +61,32 @@ Output Map-2 can be found here https://github.com/atiqka/ElNino2026-27_child-imp
 
 
 
-## Packages
+## R Packages
 
-`terra`, `sf`, `ggplot2`, `readxl`, `rnaturalearth`, `rnaturalearthdata`, `ecmwfr`.
+`terra`
+`sf` 
+`ggplot2`
+`readxl`
+`rnaturalearth`
+`rnaturalearthdata`
+`ecmwfr`
+'tidyverse'
+
 
 ## Settings and meanings
 
 | Setting | Meaning |
 |---|---|
 | `eval_period` | First and last month evaluated |
-| `heat_source` | `auto` (default: daily if enough years are ready), `daily` (stops if not), `monthly` |
-| `daily_max_requests` | Daily files requested per run; `Inf` downloads everything |
+| `heat_source` | `daily`, `monthly` |
+| `daily_max_requests` | Daily files requested per run |
 | `heat_index_limit`, `tmax_ref`, `hotdays_ref` | Hot-humid day limit (41 °C) and the bounds of the two heat indicators |
-| `weight_set`, `weight_sets` | Weights (hazard, exposure, vulnerability); default `current` = 0.60/0.20/0.20 |
-| `mce_method` | `wlc` (weighted sum, default), `geometric`, `power`, `gated` |
+| `weight_set`, `weight_sets` | Weights of hazard (0.60), exposure (0.20), vulnerability (0.20) |
+| `mce_method` | `wlc` (weighted sum) |
 | `hazard_agg` | `mean` of drought and heat (default) or `max` (the worse of the two) |
 | `vuln_ref` | Bounds for the CCRR score (default 0–10) |
 | `class_breaks` | Score class limits |
 
-If a country has no CCRR score in the sheet, the median of the other countries is used so the run can finish. This is flagged in the log, the country table and the map caption. You can supply a score with `vuln_manual = c(Brunei = 3.9)`.
 
 ## Limitations
 
