@@ -17,7 +17,7 @@ This repository is developed by Atiq Kainan Ahmed using an R programming workflo
 
 ## Methodology
 
-This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid. The evaluation period is May–November 2026 (extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days, from ERA5-Land), measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of under-18 population (WorldPop), and child vulnerability score taken from UNICEF Children's Climate Risk Index (CCRR) 2026. The three layers are scaled 0–1 and combined as a weighted sum (hazard 60%, exposure 20%, vulnerability 20%). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical. 
+This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid. The evaluation period is May–November 2026 (from the month the current El Niño started to the latest month of data availability; it will be extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days, from ERA5-Land), measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of the under-18 population (WorldPop), and the child vulnerability score is taken from the UNICEF Children's Climate Risk Index (CCRR) 2026. The three layers are scaled 0–1 and combined as a weighted sum (hazard 60%, exposure 20%, vulnerability 20%). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical. 
 
 **Hazard** (from ERA5-Land monthly means): how far the evaluation months are from normal, season by season.
 
@@ -45,6 +45,23 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 Only the months evaluated so far are used, and seasons are weighted by their number of months.
 
 
+
+**Parameter settings and meanings:**
+
+| Setting | Meaning |
+|---|---|
+| `eval_period` | First and last month evaluated (7 months: May–November 2026) |
+| `heat_source` | `daily`, `monthly` |
+| `daily_max_requests` | Daily files requested per run |
+| `heat_index_limit`, `tmax_ref`, `hotdays_ref` | Hot-humid day limit (41 °C) and the bounds of the two heat indicators |
+| `weight_set`, `weight_sets` | Weights of hazard (0.60), exposure (0.20), vulnerability (0.20) |
+| `mce_method` | `wlc` (weighted sum) |
+| `hazard_agg` | `mean` of drought and heat (default) or `max` (the worse of the two) |
+| `vuln_ref` | Bounds for the CCRR score (default 0–10) |
+| `class_breaks` | Score class limits |
+
+
+
 **Outputs:** The following two figures are produced. 
 
 **Output Map-1:** This is the headline map of the potential child impact score. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_Rev12c.png
@@ -57,22 +74,6 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 |---|---|
 | `Map1_Impact_Headline_<period>_Rev12.png` | Headline map of the score (pale yellow = lowest, orange = moderate, dark red = critical) |
 | `Map2_Overall_PastEvents_PeakSeason_<period>_Rev12.png` | Panel A: the headline map again. Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
-
-
-## Settings and meanings
-
-
-| Setting | Meaning |
-|---|---|
-| `eval_period` | First and last month evaluated |
-| `heat_source` | `daily`, `monthly` |
-| `daily_max_requests` | Daily files requested per run |
-| `heat_index_limit`, `tmax_ref`, `hotdays_ref` | Hot-humid day limit (41 °C) and the bounds of the two heat indicators |
-| `weight_set`, `weight_sets` | Weights of hazard (0.60), exposure (0.20), vulnerability (0.20) |
-| `mce_method` | `wlc` (weighted sum) |
-| `hazard_agg` | `mean` of drought and heat (default) or `max` (the worse of the two) |
-| `vuln_ref` | Bounds for the CCRR score (default 0–10) |
-| `class_breaks` | Score class limits |
 
 
 ## R Packages used
