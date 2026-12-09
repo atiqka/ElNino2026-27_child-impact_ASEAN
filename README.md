@@ -10,22 +10,14 @@
 
 ## Overview
 
-This repository is developed by Atiq Kainan Ahmed using an R programming workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out.
+This repository is developed by Atiq Kainan Ahmed using an R programming and Google Earth Engine (GEE) workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out.
 
 From version rev14b_gee, all climate data (ERA5-Land) are taken from Google Earth Engine and the R script runs on locally saved files only. Earlier versions downloaded the data from the Copernicus Climate Data Store (CDS), where queues of many hours made monthly updates slow.
 
 
-## Workflow
-
-1. **Earth Engine export** (`GEE_export_era5land_rev14b_gee.js`): exports ERA5-Land data for the study area (monthly temperature and precipitation, and monthly summaries of daily heat) from Google Earth Engine to Google Drive. The files are downloaded into `data/gee`.
-2. **R analysis** (`Script_R_elnino2026_childImpact_May-Nov2026_rev14b_gee.R`): reads the local files, prepares the monthly heat files, calculates hazard, exposure and vulnerability, runs the multi-criteria evaluation and writes the maps, tables and a GeoTIFF.
-
-ERA5-Land files from the CDS that are already saved locally are used only to check the Earth Engine data and, if needed, to fill a month that Earth Engine has not released yet. New CDS downloads are switched off by default.
-
-
 ## Methodology
 
-This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid (about 11 km). The evaluation period is May–November 2026 (from the month the current El Niño started to the latest month of data availability; it will be extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days), both from ERA5-Land and measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of the under-18 population (WorldPop), and the child vulnerability score is taken from the UNICEF Children's Climate Risk Index (CCRR) 2026. The three layers are scaled 0–1 and combined as a weighted sum with equal weights (hazard, exposure and vulnerability one third each). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical.
+This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid (about 11 km). The evaluation period is May–November 2026 (from the month the current El Niño started to the latest month of data availability; it will be extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days), both from ERA5-Land and measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of the under-18 population (WorldPop), and the child vulnerability score is taken from the UNICEF Children's Climate Risk Index (CCRR) 2026. The three layers are scaled 0–1 and combined as a weighted sum with equal weights (hazard, exposure and vulnerability one-third each). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical.
 
 **Climate data:** ERA5-Land reanalysis from Google Earth Engine, on the 0.1° ERA5-Land grid:
 
@@ -99,14 +91,13 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | `run_log_<period>_rev14b_gee.txt` | Data sources, settings and a summary of each step |
 
 
-**How to run:**
+## Workflow
 
-1. Run `GEE_export_era5land_rev14b_gee.js` in the Earth Engine Code Editor, check the latest available dates in the Console and start the export tasks.
-2. Download the files from Google Drive into `data/gee`.
-3. Put the WorldPop file and the UNICEF CCRR sheet in the project folder, `data/` or `inputs/`.
-4. Set `project_dir` and `eval_period` in section 0 of the R script and run it.
+1. **Earth Engine export** (a js script for GEE) exports ERA5-Land data for the study area (monthly temperature and precipitation, and monthly summaries of daily heat) from Google Earth Engine to Google Drive. The files are downloaded into a designated local folder. 
+2. **R analysis** (an R script): reads the local files from the local folder, prepares the monthly heat files, calculates hazard, exposure and vulnerability, runs the multi-criteria evaluation and writes the maps, tables and a GeoTIFF.
+3. Put the WorldPop file and the UNICEF CCRR sheet in the project folder locally. 
 
-For each new month, export the current period again, replace that file in `data/gee`, extend `eval_period` and run the R script again.
+ERA5-Land files from the Climate Data Store (CDS) that are already saved locally are used only to check the Earth Engine data and, as needed, to fill a month that Earth Engine has not released yet. 
 
 
 **R Packages used:**
@@ -138,7 +129,6 @@ For each new month, export the current period again, replace that file in `data/
 - Equal weights give hazard less influence (one third) than in earlier versions (60%), so the map reflects where children are concentrated and nationally vulnerable as much as where conditions are most unusual. The other weight sets can be run to test how sensitive the classes are to this choice.
 - Precipitation z-scores are a drought proxy based on monthly rainfall, not a full SPI, and do not include soil moisture or evaporation. A season with very low baseline rainfall (below 2 mm/day) is given no drought signal.
 - ERA5-Land has a native resolution of about 9 km and is provided on a 0.1° grid; small islands and coasts are filled from nearby land cells.
-- Daily values in Earth Engine follow that dataset's calendar days, which may differ from local time across the region (UTC+6:30 to UTC+9). The comparison with CDS daily statistics (UTC+7) showed only very small differences for maximum temperature.
 - The score is relative (classes are fixed breaks), not a forecast of impact.
 - The vulnerability scores taken from UNICEF CCRR 2026 are national, so they may shift cells of a country by the same amount. With equal weights, vulnerability carries one third of the score and can move it by at most 1.33 points (between one and two classes), so differences between countries show more clearly at borders than with a lower weight. It is scaled with the fixed 0–10 index bounds so that small differences between countries are not exaggerated, and the pattern within each country comes mainly from hazard and exposure, which vary cell by cell.
 - The most recent months in ERA5-Land are preliminary and can change slightly.
