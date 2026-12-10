@@ -8,8 +8,6 @@
 
 **Output Map-2:** Map 2 is a three-panel figure showing the overall score (Panel A), a comparison with past El Niño years (1997/98, 2015/16, 2023/24) in Panel B, and the season of highest hazard in Panel C. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_rev15a_gee.png
 
-**Output Map-3:** Map 3 is a three-panel figure comparing the headline score (Panel A) with a hazard-gated score (Panel B), and the difference between the two (Panel C). Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map3_MCE_Comparison_May-Nov2026_rev15a_gee.png
-
 The maps show the potential impact from conditions observed so far (May–November 2026). They are not a forecast.
 
 
@@ -108,10 +106,6 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 - **Output Map-1:** This is the headline map of the potential child impact score. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_rev15a_gee.png
 
 - **Output Map-2:** Map 2 is a three-panel figure showing the overall score (Panel A), a comparison with past El Niño years (1997/98, 2015/16, 2023/24) in Panel B, and the season of highest hazard in Panel C. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_rev15a_gee.png
-
-- **Output Map-3:** Map 3 compares the headline score (Panel A) with the hazard-gated score (Panel B) and shows the difference (Panel C). Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map3_MCE_Comparison_May-Nov2026_rev15a_gee.png
-
-The run also writes a GeoTIFF with all layers, a country table (children under 18, mean score, children in High/Critical areas, and the raw and scaled value of each vulnerability indicator), the sensitivity table, the check tables (and, if outcome data are provided, the outcome check table and scatter plot) and a run log.
 
 
 ## Workflow
