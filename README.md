@@ -26,9 +26,9 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 
 **Climate data:** ERA5-Land reanalysis from Google Earth Engine, on the 0.1° ERA5-Land grid (native resolution about 9 km), with daily statistics derived from hourly data:
 
-   - *Daily* (`ECMWF/ERA5_LAND/DAILY_AGGR`): daily maximum 2 m temperature and daily mean 2 m dewpoint. For each month, the mean daily maximum temperature, the number of hot-humid days and the number of days with data are calculated in Earth Engine. Months that are not yet complete are not used.
+   - *Daily* (`ECMWF/ERA5_LAND/DAILY_AGGR`): daily maximum 2m temperature and daily mean 2m dewpoint. For each month, the mean daily maximum temperature, the number of hot-humid days and the number of days with data are calculated in Earth Engine. Months that are not yet complete are not used.
 
-   - *Monthly* (`ECMWF/ERA5_LAND/MONTHLY_AGGR`): mean 2 m temperature and total precipitation (converted to mm/day), and root-zone soil moisture (0–100 cm, the depth-weighted mean of soil water layers 1–3).
+   - *Monthly* (`ECMWF/ERA5_LAND/MONTHLY_AGGR`): mean 2m temperature and total precipitation (converted to mm/day), and root-zone soil moisture (0–100 cm, the depth-weighted mean of soil water layers 1–3).
 
 **Hazard:** how far the evaluation months are from normal, season by season.
 
@@ -38,7 +38,7 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 
      Both are scaled 0–1 (0 to −2). A season with very low baseline rainfall (below 2 mm/day) is given no drought signal. If the soil moisture files are not available, drought uses the SPI only, and the log says so.
 
-   - *Heat* (daily data): the increase of the mean **daily maximum temperature** (0 to +2.0 °C) and of the share of **hot-humid days**, days with a heat index of 41 °C or more (0 to +25 percentage points), averaged 50/50. The heat index uses the daily maximum temperature and the relative humidity from the daily mean dewpoint. If fewer than 25 baseline years of daily data are available, the monthly mean 2 m temperature (0 to +1.5 °C) is used instead, and the log says which one was used.
+   - *Heat* (daily data): the increase of the mean **daily maximum temperature** (0 to +2.0 °C) and of the share of **hot-humid days**, days with a heat index of 41 °C or more (0 to +25 percentage points), averaged 50/50. The heat index uses the daily maximum temperature and the relative humidity from the daily mean dewpoint. If fewer than 25 baseline years of daily data are available, the monthly mean 2m temperature (0 to +1.5 °C) is used instead, and the log says which one was used.
 
    - Drought and heat are averaged 50/50.
 
@@ -110,12 +110,12 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 
 ## Workflow
 
-1. **Export climate data:** the GEE script exports ERA5-Land monthly temperature and precipitation, monthly root-zone soil moisture, and monthly summaries of daily heat, from 1991 to the current month from Google Earth Engine. The files are downloaded locally.
+1. **Extract climate data:** the GEE script exports ERA5-Land monthly temperature and precipitation, monthly root-zone soil moisture, and monthly summaries of daily heat, from 1991 to the current month from Google Earth Engine. The files are downloaded locally.
 2. **Add input data:** the WorldPop under-18 population file (extracted using the WorldPop API) and the vulnerability datasets are saved in the project folder locally. Observed child outcomes by province and province boundaries can be added for the outcome check (optional).
 3. **Prepare the climate data:** the R script reads the local files, prepares the monthly heat files, and checks Earth Engine against any CDS files saved locally.
 4. **Calculate the layers:** drought (SPI and soil moisture) and heat anomalies against the 1991–2020 baseline per ASMC season (hazard), child population density (exposure) and four national indicators (vulnerability), each scaled 0–1.
 5. **Combine:** an equal-weight multi-criteria evaluation gives a score from 1 to 5 in five classes (Lowest to Critical), with checks against the warming trend, past El Niño years, other ways of combining the layers and, if provided, observed outcomes in 2015.
-6. **Outputs:** three maps (Map 1: impact score; Map 2: overall score, comparison with past El Niño events and peak season; Map 3: comparison of combination methods), a GeoTIFF, country and sensitivity tables, and a run log.
+6. **Outputs:** three maps (Map 1: impact score; Map 2: overall score, comparison with past El Niño events and peak season, a GeoTIFF, country and sensitivity tables.
 7. **Update monthly:** export the current period again from GEE, save it locally, extend `eval_period` and rerun the script.
 
 
@@ -133,8 +133,8 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 
 **Data Sources:**
 
-- *Copernicus ERA5-Land monthly aggregates (2 m temperature, total precipitation, volumetric soil water layers 1–3), via Google Earth Engine (`ECMWF/ERA5_LAND/MONTHLY_AGGR`)*
-- *Copernicus ERA5-Land daily aggregates (daily maximum 2 m temperature and daily mean 2 m dewpoint temperature, used for heat), via Google Earth Engine (`ECMWF/ERA5_LAND/DAILY_AGGR`)*
+- *Copernicus ERA5-Land monthly aggregates (2m temperature, total precipitation, volumetric soil water layers 1–3), via Google Earth Engine (`ECMWF/ERA5_LAND/MONTHLY_AGGR`)*
+- *Copernicus ERA5-Land daily aggregates (daily maximum 2m temperature and daily mean 2m dewpoint temperature, used for heat), via Google Earth Engine (`ECMWF/ERA5_LAND/DAILY_AGGR`)*
 - *Copernicus ERA5-Land from the Climate Data Store (CDS), used only for checks and as a fallback*
 - *WorldPop under-18 population (2026, 1 km)*
 - *UNICEF Children's Climate Risk Index (CCRR) 2026 (child vulnerability score, national level)*
