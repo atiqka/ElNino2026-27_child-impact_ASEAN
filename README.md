@@ -1,6 +1,7 @@
 # El Niño 2026/2027 Potential Impact on Children in ASEAN: An ongoing analysis until this El Niño phases out...
 
-**Author:** Atiq Kainan Ahmed · Email: atiqka@yahoo.com
+**Author:** Atiq Kainan Ahmed. Email: atiqka@yahoo.com
+
 **Run version:** rev14b_gee
 
 **Output Map-1:** This is the headline map of the potential child impact score. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_rev14b_gee.png
@@ -12,7 +13,7 @@
 
 This repository is developed by Atiq Kainan Ahmed using an R programming and Google Earth Engine (GEE) workflow that maps the potential impact of the 2026–27 El Niño on children (under 18) in 11 Southeast Asian countries: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. The analysis is updated monthly as the El Niño event develops and hazard data become available, until El Niño phases out.
 
-From version rev14b_gee, all climate data (ERA5-Land) are taken from Google Earth Engine and the R script runs on locally saved files only. Earlier versions downloaded the data from the Copernicus Climate Data Store (CDS), where queues of many hours made monthly updates slow.
+The 30-year baseline Climate data of ERA5-Land (1991-2020), additional data from 2021-2025, and the evaluation data for the current El Niño period (May-Nov. 2026) are extracted through Google Earth Engine. The data for the latest months and dates (also ongoing days where months are not yet completed) that are not yet available in GEE are extracted from Copernicus Climate Data Store (CDS) requests. 
 
 
 ## Methodology
@@ -37,7 +38,7 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 
 **Vulnerability**: Vulnerability was represented by the UNICEF Children's Climate Risk Index (CCRR) 2026 child vulnerability score. This is the latest and consistent measure for all study countries. However, because the data is available only at the national level, it shifts every cell within a country by the same amount. To limit this, it was scaled to 0–1 using the fixed 0–10 index range, so small differences between countries are not exaggerated, and the pattern within each country comes from hazard and exposure, which vary cell by cell.
 
-**Score:** The total score is calculated using a multi-criteria evaluation with equal weights, where "Score" = 1 + 4 × (Hazard + Exposure + Vulnerability) / 3, and classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
+**Score:** The total score is calculated using a multi-criteria evaluation with equal weights, where "Score" = 1 + 4 × (Hazard + Exposure + Vulnerability) / 3, and is classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
 **Baseline:** 1991–2020 (following the WMO standard normal), using the same months as the evaluation period in every baseline year.
 
@@ -80,15 +81,6 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 - **Output Map-1:** This is the headline map of the potential child impact score. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map1_Impact_Headline_May-Nov2026_rev14b_gee.png
 
 - **Output Map-2:** Map 2 is a three-panel figure showing the overall score (Panel A), a comparison with past El Niño years (1997/98, 2015/16, 2023/24) in Panel B, and the season of highest hazard in Panel C. Click the link to see https://github.com/atiqka/ElNino2026-27_child-impact_ASEAN/blob/main/Map2_Overall_PastEvents_PeakSeason_May-Nov2026_rev14b_gee.png
-
-| File | Content |
-|---|---|
-| `Map1_Impact_Headline_<period>_rev14b_gee.png` | Headline map of the score (pale yellow = lowest, orange = moderate, dark red = critical) |
-| `Map2_Overall_PastEvents_PeakSeason_<period>_rev14b_gee.png` | Panel A: the headline map again. Panel B: this year's score minus the average of past El Niño years (1997, 2015, 2023); red = worse than past events, blue = milder. Panel C: the season with the highest hazard in each cell. Each panel has a short explanation under it |
-| `ElNino_Child_Impact_SEA_<period>_rev14b_gee.tif` | GeoTIFF with the score, class, hazard, drought, heat, exposure and vulnerability layers |
-| `country_summary_<period>_rev14b_gee.csv` | Children under 18, mean score and children in High/Critical areas per country |
-| `validation_checks_<period>_rev14b_gee.csv`, `check_GEE_vs_CDS_*.csv` | Results of the checks |
-| `run_log_<period>_rev14b_gee.txt` | Data sources, settings and a summary of each step |
 
 
 ## Workflow
