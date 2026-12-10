@@ -99,7 +99,7 @@ The run also writes a GeoTIFF with all layers, a country table (children under 1
 ## Workflow
 
 1. **Export climate data:** The GEE script exports ERA5-Land monthly temperature and precipitation, and monthly summaries of daily heat, from 1991 to the current month from Google Earth Engine. The files are downloaded locally.
-2. **Add input data:** the WorldPop under-18 population file (extracted using the WorldPop API), the UNICEF CCRR data (vulnerability part only) and the national child environmental health profile (`world_ceh_profile.csv`) are saved in the project folder locally.
+2. **Add input data:** the WorldPop under-18 population file (extracted using the WorldPop API), the vulnerability datasets are saved in the project folder locally.
 3. **Prepare the climate data:** the R script reads the local files, prepares the monthly heat files, and checks Earth Engine against any CDS files saved locally.
 4. **Calculate the layers:** drought and heat anomalies against the 1991–2020 baseline per ASMC season (hazard), child population density (exposure) and four national indicators (vulnerability), each scaled 0–1.
 5. **Combine:** an equal-weight multi-criteria evaluation gives a score from 1 to 5 in five classes (Lowest to Critical), with checks against the warming trend and past El Niño years.
