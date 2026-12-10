@@ -18,15 +18,15 @@ The 30-year baseline climate data of ERA5-Land (1991–2020), additional data fo
 
 ## Methodology
 
-This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid (about 11 km). The evaluation period is May–November 2026 (from the month the current El Niño started to the latest month of data availability; it will be extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days), both from ERA5-Land and measured as the departure of each ASMC monsoon season from the baseline. Exposure is the density of the under-18 population (WorldPop). Vulnerability combines four national indicators with equal weights: the UNICEF Children's Climate Risk Index (CCRR) 2026 child vulnerability score, physicians per 1,000 people, healthy years of life lost to heat among children, and under-five mortality. The three layers are scaled 0–1 and combined as a weighted sum with equal weights (hazard, exposure and vulnerability one-third each). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical.
+This analysis maps the potential impact of the 2026–27 El Niño on children in 11 Southeast Asian countries using a multi-criteria evaluation on a 0.1° grid (about 11 km). The evaluation period is May–November 2026 (from the month the current El Niño started to the latest month of data availability; it will be extended as new months become available), compared with a 1991–2020 baseline for the same months. Hazard combines a drought indicator (precipitation z-score) and a heat indicator (daily maximum temperature and the share of hot-humid days), both from ERA5-Land and measured as the departure of each ASEAN Specialised Meteorological Centre (ASMC) monsoon season from the baseline. Exposure is the density of the under-18 population (WorldPop). Vulnerability combines four national indicators with equal weights: the UNICEF Children's Climate Risk Index (CCRR) 2026 child vulnerability score, physicians per 1,000 people, healthy years of life lost to heat among children, and under-five mortality. The three layers are scaled 0–1 and combined as a weighted sum with equal weights (hazard, exposure and vulnerability one-third each). The result is rescaled to a 1–5 score and grouped into five classes from Lowest to Critical.
 
 **Climate data:** ERA5-Land reanalysis from Google Earth Engine, on the 0.1° ERA5-Land grid (native resolution about 9 km), with daily statistics derived from hourly data:
 
-   - *Monthly* (`ECMWF/ERA5_LAND/MONTHLY_AGGR`): mean 2m temperature and total precipitation, converted to mm/day.
-
    - *Daily* (`ECMWF/ERA5_LAND/DAILY_AGGR`): daily maximum 2m temperature and daily mean 2m dewpoint. For each month, the mean daily maximum temperature, the number of hot-humid days and the number of days with data are calculated in Earth Engine. Months that are not yet complete are not used.
 
-**Hazard:** how far the evaluation months are from normal, season by season.
+   - *Monthly* (`ECMWF/ERA5_LAND/MONTHLY_AGGR`): mean 2m temperature and total precipitation, converted to mm/day.
+
+**Hazard:** the evaluation months are from normal, season by season.
 
    - *Drought* (monthly data): precipitation z-score against the baseline (a simple SPI proxy), limited to ±3. Scaled 0–1 (z-score 0 to −2). A season with very low baseline rainfall (below 2 mm/day) is given no drought signal.
 
@@ -41,17 +41,17 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 | Indicator | Source | Direction | Scaling |
 |---|---|---|---|
 | Child vulnerability score (0–10) | UNICEF CCRR 2026 | higher = more vulnerable | fixed 0–10 index range |
-| Physicians per 1,000 population | WHO National Health Workforce Accounts, via World Bank | higher = **less** vulnerable (reversed) | percentile rank among all countries |
+| Physicians per 1,000 population | WHO National Health Workforce Accounts, via World Bank | higher = less vulnerable (reversed) | percentile rank among all countries |
 | Healthy years of life lost to heat (DALYs, under 20) per 100,000 children | IHME Global Burden of Disease 2023 | higher = more vulnerable | percentile rank among all countries |
 | Under-five mortality per 1,000 live births | UN Inter-agency Group for Child Mortality Estimation (UN IGME) | higher = more vulnerable | percentile rank among all countries |
 
-The CCRR score keeps its fixed 0–10 range. The three other indicators are taken from a national child environmental health profile (`world_ceh_profile.csv`) and are scaled by their percentile rank among all countries in that file (about 185–194 countries). This keeps the scores comparable worldwide, so small differences between the 11 study countries are not exaggerated, and a few extreme values elsewhere in the world do not compress the range. The heat burden is converted from total healthy years lost to a rate per 100,000 children (using the number of children under 18 from the same file), so that large countries do not appear more vulnerable only because of their size; child numbers are already part of the exposure layer. If a country lacks an indicator, its vulnerability is the mean of the indicators it has, and this is flagged in the country table and the log. Because all four indicators are national, vulnerability shifts every cell within a country by the same amount, and the pattern within each country comes from hazard and exposure, which vary cell by cell.
+The CCRR score keeps its fixed 0–10 range. The three other indicators are taken from a national child environmental health (CEH) profile, IHME Global Burden of Disease (2023), UN Inter-agency Group for Child Mortality Estimation (UN IGME), and WHO National Health Workforce Accounts for the 11 study target countries. The heat burden is converted from total healthy years lost to a rate per 100,000 children (using the number of children under 18 from the same file), so that large countries do not appear more vulnerable only because of their size; child numbers are already part of the exposure layer. 
 
 **Score:** The total score is calculated using a multi-criteria evaluation with equal weights, where "Score" = 1 + 4 × (Hazard + Exposure + Vulnerability) / 3, and is classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
 **Baseline:** 1991–2020 (following the WMO standard normal), using the same months as the evaluation period in every baseline year.
 
-**Seasons:** Seasons are structured and calculated by combining months as per the standards of the ASEAN Specialised Meteorological Centre (ASMC). The following are the four seasons and their months:
+**Seasons:** Seasons are structured and calculated by combining months as per the standards of the ASEAN Specialised Meteorological Centre (ASMC) applicable for the 11 ASEAN counries. The following are the four seasons and their months:
 
  - *Inter-monsoon I (Apr–May)*
  - *Southwest monsoon (Jun–Sep)*
@@ -76,7 +76,7 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 | `use_cds_files` | Use locally saved CDS files for months not yet in Earth Engine (`TRUE`/`FALSE`) |
 | `allow_cds` | Download missing newest months from the CDS (`FALSE` by default) |
 | `run_gee_check` | Compare Earth Engine with locally saved CDS files |
-| `heat_source` | `auto` (daily if available), `daily`, `monthly` |
+| `heat_source` | `auto` (daily but if not available then monthly), `daily`, `monthly` |
 | `heat_index_limit`, `tmax_ref`, `hotdays_ref` | Hot-humid day limit (41 °C) and the bounds of the two heat indicators |
 | `vuln_weights` | Weights of the four vulnerability indicators (equal by default) |
 | `vuln_ref` | Bounds for the CCRR score (default 0–10) |
@@ -136,12 +136,11 @@ The run also writes a GeoTIFF with all layers, a country table (children under 1
 
 - Earth Engine releases new ERA5-Land months with a short delay. A month is used only when all its days are available; until then, a locally saved CDS file can fill the gap.
 - Heat bounds (+2.0 °C, +25 points) are starting values; check the heat medians in the log and adjust.
-- Equal weights give hazard less influence (one third) than in earlier versions (60%), so the map reflects where children are concentrated and nationally vulnerable as much as where conditions are most unusual. The other weight sets can be run to test how sensitive the classes are to this choice.
 - Precipitation z-scores are a drought proxy based on monthly rainfall, not a full SPI, and do not include soil moisture or evaporation. A season with very low baseline rainfall (below 2 mm/day) is given no drought signal.
 - ERA5-Land has a native resolution of about 9 km and is provided on a 0.1° grid; small islands and coasts are filled from nearby land cells.
 - The score is relative (classes are fixed breaks), not a forecast of impact.
-- All four vulnerability indicators are national, so they shift every cell of a country by the same amount. With equal weights, vulnerability carries one third of the score and can move it by at most 1.33 points (between one and two classes), so differences between countries show more clearly at borders than with a lower weight. The pattern within each country comes mainly from hazard and exposure, which vary cell by cell.
-- The vulnerability indicators come from different years (physicians 2019–2023, heat burden 2023, under-five mortality 2024, CCRR 2026). The heat burden covers ages under 20, while the denominator is the number of children under 18, so the rate is slightly overstated; this affects all countries in the same way and has little effect on their rank.
+- All four vulnerability indicators are national, so they shift every cell of a country by the same amount. With equal weights, vulnerability carries one third of the score and can move it by at most 1.33 points (between one and two classes), so differences between countries show more clearly at borders than with a lower weight. 
+- The vulnerability indicators come from different years (e.g., physicians 2019–2023, heat burden 2023, under-five mortality 2024). However. it has little effect on their rank.
 - The most recent months in ERA5-Land are preliminary and can change slightly.
 
 
