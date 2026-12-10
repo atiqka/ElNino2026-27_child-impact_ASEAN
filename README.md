@@ -85,11 +85,13 @@ Only the months evaluated so far are used, and seasons are weighted by their num
 
 ## Workflow
 
-1. **Earth Engine export** (a js script for GEE) exports ERA5-Land data for the study area (monthly temperature and precipitation, and monthly summaries of daily heat) from Google Earth Engine to Google Drive. The files are downloaded into a designated local folder. 
-2. **R analysis** (an R script): reads the local files from the local folder, prepares the monthly heat files, calculates hazard, exposure and vulnerability, runs the multi-criteria evaluation and writes the maps, tables and a GeoTIFF.
-3. Put the WorldPop file and the UNICEF CCRR sheet in the project folder locally. 
-
-ERA5-Land files from the Climate Data Store (CDS) that are already saved locally are used only to check the Earth Engine data and, as needed, to fill a month that Earth Engine has not released yet. 
+1. **Export climate data:** The GEE script accesses and exports ERA5-Land monthly temperature and precipitation through GEE, and monthly summaries of daily heat, from 1991 to the current month from Google Earth Engine. The files are downloaded locally. 
+2. **Add input data:** the WorldPop under-18 population file (extracted using the WorldPop API) and the UNICEF CCRR data (vulnerability part only) are saved in the project folder locally.
+3. **Prepare the climate data:** the R script reads the local files, prepares the monthly heat files and checks Earth Engine against any CDS files saved locally.
+4. **Calculate the layers:** drought and heat anomalies against the 1991–2020 baseline per ASMC season (hazard), child population density (exposure) and the national CCRR score (vulnerability), each scaled 0–1.
+5. **Combine:** an equal-weight multi-criteria evaluation gives a score from 1 to 5 in five classes (Lowest to Critical), with checks against the warming trend and past El Niño years.
+6. **Outputs:** two maps (Map 1: impact score; Map 2: overall score, comparison with past El Niño events and peak season), a GeoTIFF, and country tables.
+7. **Update monthly:** Provision an autonomous export of the current period again, save locally, extend `eval_period` and rerun the script.
 
 
 **R Packages used:**
