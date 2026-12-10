@@ -19,7 +19,7 @@ This repository is developed by Atiq Kainan Ahmed using an R programming and Goo
 
 The 30-year baseline climate data of ERA5-Land (1991–2020), additional data for 2021–2025, and the evaluation data for the current El Niño period (May–November 2026) are extracted through Google Earth Engine. Data for the latest months that are not yet complete in GEE can be taken from the Copernicus Climate Data Store (CDS) as a fallback.
 
-**New in rev15a:** drought is measured with the Standardized Precipitation Index (SPI) and the root-zone soil moisture anomaly; every run compares different ways of combining the layers (Map 3 and a sensitivity table); the score is also calculated for 2015 alone, with an optional check against observed child outcomes; and all maps state that they show potential impact from observed conditions, not a forecast.
+Drought is measured with the Standardized Precipitation Index (SPI) and the root-zone soil moisture anomaly; every run compares different ways of combining the layers (Map 3 and a sensitivity table); the score is also calculated for 2015 alone, with an optional check against observed child outcomes; and all maps state that they show potential impact from observed conditions, not a forecast.
 
 
 ## Methodology
