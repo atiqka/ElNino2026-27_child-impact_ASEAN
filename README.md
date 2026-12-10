@@ -45,7 +45,7 @@ This analysis maps the potential impact of the 2026–27 El Niño on children in
 | Healthy years of life lost to heat (DALYs, under 20) per 100,000 children | IHME Global Burden of Disease 2023 | higher = more vulnerable | percentile rank among all countries |
 | Under-five mortality per 1,000 live births | UN Inter-agency Group for Child Mortality Estimation (UN IGME) | higher = more vulnerable | percentile rank among all countries |
 
-All four indicators are normalized to 0–1 (1 = most vulnerable) and averaged with equal weights. CCRR, already a 0–10 index, is divided by 10. The other three, from the national child environmental health (CEH) profile (WHO, IHME and UN IGME data), have no fixed range, so each of the 11 countries is normalized by its percentile rank among all countries in the CEH profile. Physicians are reversed, and the heat burden is expressed per 100,000 children so that large countries are not penalised for their size.
+All four indicators are normalized to 0–1 (1 = most vulnerable) and averaged with equal weights. CCRR, already a 0–10 index, is divided by 10. The other three, from the national child environmental health profiles (WHO, IHME and UN IGME data), have no fixed range, so each of the 11 countries is normalized by its percentile rank among all countries in the CEH profile. Physicians are reversed, and the heat burden is expressed per 100,000 children so that large countries are not penalised for their size.
 
 **Score:** The total score is calculated using a multi-criteria evaluation with equal weights, where "Score" = 1 + 4 × (Hazard + Exposure + Vulnerability) / 3, and is classed as 1–1.8 Lowest, 1.8–2.6 Low, 2.6–3.4 Moderate, 3.4–4.2 High, above 4.2 Critical.
 
@@ -126,7 +126,7 @@ The run also writes a GeoTIFF with all layers, a country table (children under 1
 - *WorldPop under-18 population (2026, 1 km)*
 - *UNICEF Children's Climate Risk Index (CCRR) 2026 (child vulnerability score, national level)*
 - *WHO National Health Workforce Accounts, via World Bank (physicians per 1,000 population)*
-- *IHME Global Burden of Disease 2023 (healthy years of life lost to heat, under 20)*
+- *IHME Global Burden of Disease 2023 (healthy years of life lost to heat)*
 - *UN IGME child mortality estimates (under-five mortality)*
 - *UNICEF Global Child Hazard Database 2026 (children under 18 per country, used for the heat burden rate)*
 - *Natural Earth boundaries*
